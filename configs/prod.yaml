@@ -1,0 +1,29 @@
+env: prod
+gcp:
+  project_id: ${GCP_PROJECT_ID}
+  region: us-central1
+  bucket: industrial-ai-raw-data-prod
+bigquery:
+  bronze_dataset: industrial_bronze
+  silver_dataset: industrial_silver
+  gold_dataset: industrial_gold
+pubsub:
+  topic: machine-telemetry
+  subscription: machine-telemetry-sub
+  dlq_topic: machine-telemetry-dlq
+pipeline:
+  version: "1.0.0"
+  runner: DataflowRunner
+  schema_version: "1.0"
+model:
+  version: "v1"
+  rul_cap: 125
+  random_seed: 42
+  val_engine_fraction: 0.2
+health_thresholds:
+  critical_rul_max: 25.0
+  warning_rul_max: 60.0
+api:
+  prediction_mode: vertex
+  bigquery_mode: bigquery
+  timeout_seconds: 10
